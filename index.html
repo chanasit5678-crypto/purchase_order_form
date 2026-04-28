@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ใบขอจัดซื้ออุปกรณ์</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Sarabun',Arial,sans-serif;background:#f4f4f0;padding:20px;color:#1a1a1a;font-size:14px;}
+h1{display:none;}
+.wrap{max-width:960px;margin:0 auto;}
+.card{background:#fff;border:1px solid #ddd;border-radius:10px;overflow:hidden;margin-bottom:16px;}
+.card-header{background:#f5f5f2;padding:10px 18px;border-bottom:1px solid #ddd;display:flex;justify-content:space-between;align-items:center;}
+.card-header h2{font-size:16px;font-weight:600;color:#1a1a1a;}
+.po-badge{font-size:12px;background:#E6F1FB;color:#0C447C;padding:4px 12px;border-radius:99px;font-weight:600;}
+.section{padding:14px 18px;border-bottom:1px solid #eee;}
+.section:last-child{border-bottom:none;}
+.sec-title{font-size:11px;font-weight:600;color:#666;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:10px;}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px 22px;}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px 14px;}
+.grid4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:10px 14px;}
+.field label{display:block;font-size:11px;color:#666;margin-bottom:4px;}
+.field input,.field select,.field textarea{width:100%;font-size:13px;padding:6px 9px;border:1px solid #ccc;border-radius:6px;background:#fff;color:#1a1a1a;font-family:'Sarabun',Arial,sans-serif;}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:#378ADD;box-shadow:0 0 0 2px rgba(55,138,221,0.15);}
+.field textarea{resize:vertical;min-height:56px;}
+table{width:100%;border-collapse:collapse;font-size:12px;}
+thead tr{background:#f5f5f2;}
+th{padding:7px 8px;font-weight:600;color:#555;border:1px solid #ddd;text-align:left;}
+th.center{text-align:center;}th.right{text-align:right;}
+td{padding:5px 6px;border:1px solid #ddd;vertical-align:middle;}
+td input,td select{width:100%;border:none;background:transparent;font-size:12px;color:#1a1a1a;font-family:'Sarabun',Arial,sans-serif;padding:2px 4px;}
+td input:focus,td select:focus{outline:1px solid #378ADD;border-radius:3px;}
+td.center{text-align:center;}td.right{text-align:right;padding:5px 8px;}
+.total-row td{background:#f5f5f2;font-weight:600;}
+.vendor-card{border:1px solid #ddd;border-radius:8px;padding:10px 13px;}
+.vendor-card label{display:block;font-size:11px;color:#666;margin-bottom:3px;margin-top:8px;}
+.vendor-card input{width:100%;border:none;border-bottom:1px solid #ccc;font-size:12px;padding:3px 0;background:transparent;color:#1a1a1a;font-family:'Sarabun',Arial,sans-serif;}
+.vendor-card input:focus{outline:none;border-bottom-color:#378ADD;}
+.vendor-title{font-size:11px;font-weight:700;color:#0C447C;margin-bottom:4px;}
+.checklist-bg{background:#f0fff4;padding:14px 18px;border-bottom:1px solid #c6f0d9;}
+.progress-bg{height:5px;background:#d0e8d8;border-radius:99px;overflow:hidden;margin:6px 0 12px;}
+.progress-fill{height:100%;background:#22c55e;border-radius:99px;transition:width .3s;}
+.cb-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 20px;}
+.cb-group-title{font-size:11px;font-weight:600;color:#555;margin:10px 0 5px;}
+.cb-item{display:flex;align-items:flex-start;gap:8px;padding:5px 0;border-bottom:0.5px solid #d0e8d8;cursor:pointer;user-select:none;}
+.cb-item:last-child{border-bottom:none;}
+.cb-box{width:15px;height:15px;min-width:15px;border:1.5px solid #aaa;border-radius:3px;margin-top:2px;display:flex;align-items:center;justify-content:center;transition:background .15s;}
+.cb-box.on{background:#22c55e;border-color:#16a34a;}
+.cb-tick{display:none;width:9px;height:9px;}
+.cb-box.on .cb-tick{display:block;}
+.cb-label{font-size:12px;color:#333;}
+.cb-label.on{color:#888;text-decoration:line-through;}
+.sig-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;}
+.sig-box{text-align:center;padding-top:8px;}
+.sig-box .sig-line{border-top:1px solid #bbb;margin-bottom:6px;}
+.sig-box label{display:block;font-size:11px;color:#666;margin-bottom:4px;}
+.sig-box input{width:100%;border:none;border-bottom:1px solid #ccc;font-size:11px;text-align:center;background:transparent;color:#333;font-family:'Sarabun',Arial,sans-serif;padding:2px 0;}
+.btn-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:1rem;}
+button{font-size:13px;padding:7px 16px;border-radius:7px;cursor:pointer;border:1px solid #ccc;background:#fff;color:#1a1a1a;font-family:'Sarabun',Arial,sans-serif;}
+button:hover{background:#f0f0f0;}
+button.primary{background:#0C447C;color:#E6F1FB;border-color:#0C447C;}
+button.primary:hover{background:#185FA5;}
+button.danger{background:#fff;color:#b91c1c;border-color:#f0a0a0;}
+button.danger:hover{background:#fff0f0;}
+.add-row-btn{font-size:11px;padding:4px 10px;margin-top:6px;color:#0C447C;border-color:#b5d4f4;}
+.prog-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;}
+.prog-label{font-size:12px;color:#16a34a;font-weight:600;}
+
+@media print{
+  body{background:#fff;padding:4px;}
+  .btn-row,.add-row-btn,.del-btn{display:none!important;}
+  .card{border:1px solid #bbb;margin-bottom:8px;break-inside:avoid;}
+  .field input,.field select,.field textarea,td input,td select,.vendor-card input,.sig-box input{border:none!important;box-shadow:none!important;background:transparent!important;}
+  .checklist-bg{background:#f0fff4!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  .cb-box.on{background:#22c55e!important;border-color:#16a34a!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  .progress-fill{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  @page{margin:15mm 12mm;}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="card">
+  <div class="card-header">
+    <h2>ใบขอจัดซื้ออุปกรณ์</h2>
+    <span class="po-badge" id="po-badge">PO-2024-XXXX</span>
+  </div>
+
+  <!-- Section 1 -->
+  <div class="section">
+    <p class="sec-title">1. ข้อมูลทั่วไป</p>
+    <div class="grid2">
+      <div class="field"><label>วันที่ขอซื้อ</label><input type="date" id="req-date"></div>
+      <div class="field"><label>เลขที่ใบขอซื้อ</label><input type="text" id="po-input" placeholder="PO-2024-XXXX" oninput="document.getElementById('po-badge').textContent=this.value||'PO-2024-XXXX'"></div>
+      <div class="field"><label>หน่วยงานที่ขอ</label><input type="text" placeholder="ระบุชื่อหน่วยงาน"></div>
+      <div class="field"><label>ผู้ขอซื้อ / ผู้รับผิดชอบ</label><input type="text" placeholder="ชื่อ-นามสกุล, ตำแหน่ง"></div>
+      <div class="field"><label>วัตถุประสงค์การจัดซื้อ</label>
+        <select>
+          <option value="">-- เลือก --</option>
+          <option>ทดแทนของเดิม</option>
+          <option>จัดซื้อใหม่</option>
+          <option>เพิ่มเติม</option>
+          <option>อื่น ๆ</option>
+        </select>
+      </div>
+      <div class="field"><label>งบประมาณที่ได้รับ (บาท)</label><input type="number" placeholder="0.00" min="0"></div>
+    </div>
+  </div>
+
+  <!-- Section 2 -->
+  <div class="section">
+    <p class="sec-title">2. รายการอุปกรณ์ที่ต้องการ</p>
+    <div style="overflow-x:auto;">
+      <table id="items-table">
+        <thead>
+          <tr>
+            <th class="center" style="width:38px;">ลำดับ</th>
+            <th style="min-width:140px;">ชื่ออุปกรณ์ / รายการ</th>
+            <th style="min-width:160px;">รายละเอียด / คุณสมบัติ</th>
+            <th class="center" style="width:72px;">หน่วย</th>
+            <th class="center" style="width:62px;">จำนวน</th>
+            <th class="right" style="width:96px;">ราคา/หน่วย</th>
+            <th class="right" style="width:96px;">รวม (บาท)</th>
+            <th style="min-width:80px;">หมายเหตุ</th>
+            <th class="del-btn" style="width:30px;"></th>
+          </tr>
+        </thead>
+        <tbody id="items-body"></tbody>
+        <tfoot>
+          <tr class="total-row">
+            <td colspan="6" style="text-align:right;font-size:12px;color:#555;padding:7px 8px;">รวมทั้งสิ้น</td>
+            <td class="right" id="grand-total" style="padding:7px 8px;">0.00 บาท</td>
+            <td colspan="2"></td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+    <button class="add-row-btn" onclick="addRow()">+ เพิ่มรายการ</button>
+  </div>
+
+  <!-- Section 3 -->
+  <div class="section">
+    <p class="sec-title">3. ข้อมูลผู้เสนอราคา</p>
+    <div class="grid3">
+      <div class="vendor-card">
+        <p class="vendor-title">ผู้เสนอราคา 1 (ที่คัดเลือก)</p>
+        <label>ชื่อร้าน / บริษัท</label><input type="text" placeholder="...">
+        <label>ราคารวม (บาท)</label><input type="number" placeholder="0.00">
+      </div>
+      <div class="vendor-card">
+        <p style="font-size:11px;font-weight:600;color:#555;margin-bottom:4px;">ผู้เสนอราคา 2</p>
+        <label>ชื่อร้าน / บริษัท</label><input type="text" placeholder="...">
+        <label>ราคารวม (บาท)</label><input type="number" placeholder="0.00">
+      </div>
+      <div class="vendor-card">
+        <p style="font-size:11px;font-weight:600;color:#555;margin-bottom:4px;">ผู้เสนอราคา 3</p>
+        <label>ชื่อร้าน / บริษัท</label><input type="text" placeholder="...">
+        <label>ราคารวม (บาท)</label><input type="number" placeholder="0.00">
+      </div>
+    </div>
+  </div>
+
+  <!-- Section 4 -->
+  <div class="section">
+    <p class="sec-title">4. เงื่อนไขและข้อมูลเพิ่มเติม</p>
+    <div class="grid2">
+      <div class="field"><label>กำหนดส่งมอบ (วัน นับจากอนุมัติ)</label><input type="number" placeholder="ระบุจำนวนวัน" min="1"></div>
+      <div class="field"><label>สถานที่ส่งมอบ</label><input type="text" placeholder="..."></div>
+      <div class="field"><label>เงื่อนไขการชำระเงิน</label>
+        <select>
+          <option value="">-- เลือก --</option>
+          <option>เงินสด</option>
+          <option>โอนเงิน</option>
+          <option>เครดิต 30 วัน</option>
+          <option>เครดิต 60 วัน</option>
+          <option>อื่น ๆ</option>
+        </select>
+      </div>
+      <div class="field"><label>การรับประกัน / วอร์แรนตี</label><input type="text" placeholder="เช่น 1 ปี"></div>
+    </div>
+  </div>
+
+  <!-- Section 5 Checklist -->
+  <div class="checklist-bg">
+    <div class="prog-row">
+      <p style="font-size:11px;font-weight:600;color:#16a34a;text-transform:uppercase;letter-spacing:0.05em;">5. รายการตรวจสอบ — ฝ่ายจัดซื้อ</p>
+      <span class="prog-label" id="prog-label">0 / 16 รายการ</span>
+    </div>
+    <div class="progress-bg"><div class="progress-fill" id="prog-fill" style="width:0%"></div></div>
+    <div class="cb-grid">
+      <div>
+        <p class="cb-group-title">ก. ก่อนดำเนินการจัดซื้อ</p>
+        <div class="cb-item" onclick="toggleCb(this)"><div class="cb-box"><svg class="cb-tick" viewBox="0 0 10 10"><polyline points="1.5,5 4,7.5 8.5,2" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="cb-label">ได้รับใบขอซื้อที่ลงนามครบถ้วน</span></div>
+        <div class="cb-item" onclick="toggleCb(this)"><div class="cb-box"><svg class="cb-tick" viewBox="0 0 10 10"><polyline points="1.5,5 4,7.5 8.5,2" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="cb-label">ตรวจสอบงบประมาณเพียงพอ</span></div>
+        <div class="cb-item" onclick="toggleCb(this)"><div class="cb-box"><svg class="cb-tick" viewBox="0 0 10 10"><polyline points="1.5,5 4,7.5 8.5,2" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="cb-label">ระบุคุณสมบัติอุปกรณ์ครบถ้วน</span></div>
+        <div class="cb-item" onclick="toggleCb(this)"><div class="cb-box"><svg class="cb-tick" viewBox="0 0 10 10"><polyline points="1.5,5 4,7.5 8.5,2" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="cb-label">ไม่ซ้ำซ้อนกับรายการที่มีอยู่</span></div>
+        <p class="cb-group-title">ข. การสืบราคา</p>
+        <div class="cb-item" onclick="toggleCb(this)"><div class="cb-box"><svg class="cb-tick" viewBox="0 0 10 10"><polyline points="1.5,5 4,7.5 8.5,2" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="cb-label">ได้รับใบเสนอราคาอย่างน้อย 3 ราย</span></div>
+        <div class="cb-item" onclick="toggleCb(this)"><div class="cb-box"><svg class="cb-tick" viewBox="0 0 10 10"><polyline points="1.5,5 4,7.5 8.5,2" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="cb-label">เปรียบเทียบราคาและคุณสมบัติแล้ว</span></div>
+        <div class="cb-item" onclick="toggleCb(this)"><div class="cb-box"><svg class="cb-tick" viewBox="0 0 10 10"><polyline points="1.5,5 4,7.5 8.5,2" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="cb-label">คัดเลือกผู้ขายและบันทึกเหตุผล</span></div>
+        <div class="cb-item" onclick="toggleCb(this)"><div class="cb-box"><svg class="cb-tick" viewBox="0 0 10 10"><polyline points="1.5,5 4,7.5 8.5,2" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="cb-label">ตรวจสอบประวัติผู้ขาย / ความน่าเชื่อถือ</span></div>
+      </div>
+      <div>
+        <p class="cb-group-title">ค. การออกใบสั่งซื้อ (PO)</p>
+        <div class="cb-item" onclick="toggleCb(this)"><div class="cb-box"><svg class="cb-tick" viewBox="0 0 10 10"><polyline points="1.5,5 4,7.5 8.5,2" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="cb-label">ออก PO และระบุเลขที่เอกสาร</span></div>
+        <div class="cb-item" onclick="toggleCb(this)"><div class="cb-box"><svg class="cb-tick" viewBox="0 0 10 10"><polyline points="1.5,5 4,7.5 8.5,2" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="cb-label">ระบุเงื่อนไขการส่งมอบและชำระเงิน</span></div>
+        <div class="cb-item" onclick="toggleCb(this)"><div class="cb-box"><svg class="cb-tick" viewBox="0 0 10 10"><polyline points="1.5,5 4,7.5 8.5,2" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="cb-label">ผู้มีอำนาจลงนามใน PO แล้ว</span></div>
+        <div class="cb-item" onclick="toggleCb(this)"><div class="cb-box"><svg class="cb-tick" viewBox="0 0 10 10"><polyline points="1.5,5 4,7.5 8.5,2" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="cb-label">ส่ง PO ให้ผู้ขายและเก็บสำเนา</span></div>
+        <p class="cb-group-title">ง. การรับสินค้าและปิดงาน</p>
+        <div class="cb-item" onclick="toggleCb(this)"><div class="cb-box"><svg class="cb-tick" viewBox="0 0 10 10"><polyline points="1.5,5 4,7.5 8.5,2" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="cb-label">ตรวจรับสินค้าตรงตามสเปกและจำนวน</span></div>
+        <div class="cb-item" onclick="toggleCb(this)"><div class="cb-box"><svg class="cb-tick" viewBox="0 0 10 10"><polyline points="1.5,5 4,7.5 8.5,2" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="cb-label">ลงทะเบียนทรัพย์สิน / บันทึกรับเข้าคลัง</span></div>
+        <div class="cb-item" onclick="toggleCb(this)"><div class="cb-box"><svg class="cb-tick" viewBox="0 0 10 10"><polyline points="1.5,5 4,7.5 8.5,2" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="cb-label">ส่งเอกสารให้ฝ่ายบัญชีเพื่อชำระเงิน</span></div>
+        <div class="cb-item" onclick="toggleCb(this)"><div class="cb-box"><svg class="cb-tick" viewBox="0 0 10 10"><polyline points="1.5,5 4,7.5 8.5,2" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="cb-label">จัดเก็บเอกสารและปิด PO ในระบบ</span></div>
+      </div>
+    </div>
+    <div class="grid2" style="margin-top:12px;padding-top:10px;border-top:1px solid #c6f0d9;">
+      <div class="field"><label>ผู้ตรวจสอบ (ฝ่ายจัดซื้อ)</label><input type="text" placeholder="ชื่อผู้ตรวจสอบ"></div>
+      <div class="field"><label>วันที่ตรวจสอบ</label><input type="date"></div>
+    </div>
+  </div>
+
+  <!-- Section 6 -->
+  <div class="section">
+    <p class="sec-title">6. ลายมือชื่ออนุมัติ</p>
+    <div class="sig-grid">
+      <div class="sig-box"><div class="sig-line"></div><label>ผู้ขอซื้อ</label><input type="text" placeholder="วันที่"></div>
+      <div class="sig-box"><div class="sig-line"></div><label>หัวหน้าหน่วยงาน</label><input type="text" placeholder="วันที่"></div>
+      <div class="sig-box"><div class="sig-line"></div><label>ฝ่ายจัดซื้อ</label><input type="text" placeholder="วันที่"></div>
+      <div class="sig-box"><div class="sig-line"></div><label>ผู้อนุมัติ</label><input type="text" placeholder="วันที่"></div>
+    </div>
+  </div>
+</div>
+
+<div class="btn-row">
+  <button class="primary" onclick="printDoc()">&#128438; พิมพ์ / Export PDF</button>
+  <button onclick="resetCb()">&#8635; รีเซ็ต Checklist</button>
+  <button class="danger" onclick="clearAll()">&#128465; ล้างข้อมูลทั้งหมด</button>
+</div>
+
+</div>
+
+<script>
+let rowCount = 0;
+const TOTAL = 16;
+
+function addRow() {
+  rowCount++;
+  const tbody = document.getElementById('items-body');
+  const tr = document.createElement('tr');
+  tr.innerHTML = `
+    <td class="center">${rowCount}</td>
+    <td><input type="text" placeholder="ชื่ออุปกรณ์"></td>
+    <td><input type="text" placeholder="รายละเอียด"></td>
+    <td><select style="width:100%;border:none;background:transparent;font-size:12px;font-family:'Sarabun',Arial,sans-serif;">
+      <option>ชิ้น</option><option>อัน</option><option>เครื่อง</option><option>ชุด</option><option>กล่อง</option><option>แผ่น</option><option>ม้วน</option><option>อื่น ๆ</option>
+    </select></td>
+    <td><input type="number" class="qty" min="0" placeholder="0" style="text-align:center;" oninput="calcRow(this)"></td>
+    <td><input type="number" class="price" min="0" placeholder="0.00" style="text-align:right;" oninput="calcRow(this)"></td>
+    <td class="right row-total">0.00</td>
+    <td><input type="text" placeholder="หมายเหตุ"></td>
+    <td class="del-btn"><button onclick="removeRow(this)" style="border:none;background:transparent;color:#b91c1c;cursor:pointer;font-size:15px;padding:2px 5px;">&#10005;</button></td>
+  `;
+  tbody.appendChild(tr);
+}
+
+function removeRow(btn) {
+  btn.closest('tr').remove();
+  renumber();
+  calcGrand();
+}
+
+function renumber() {
+  document.querySelectorAll('#items-body tr').forEach((tr, i) => tr.cells[0].textContent = i + 1);
+}
+
+function calcRow(input) {
+  const tr = input.closest('tr');
+  const qty = parseFloat(tr.querySelector('.qty').value) || 0;
+  const price = parseFloat(tr.querySelector('.price').value) || 0;
+  tr.querySelector('.row-total').textContent = (qty * price).toLocaleString('th-TH', {minimumFractionDigits:2,maximumFractionDigits:2});
+  calcGrand();
+}
+
+function calcGrand() {
+  let total = 0;
+  document.querySelectorAll('#items-body .row-total').forEach(td => {
+    total += parseFloat(td.textContent.replace(/,/g,'')) || 0;
+  });
+  document.getElementById('grand-total').textContent = total.toLocaleString('th-TH', {minimumFractionDigits:2,maximumFractionDigits:2}) + ' บาท';
+}
+
+function toggleCb(row) {
+  const box = row.querySelector('.cb-box');
+  const label = row.querySelector('.cb-label');
+  const on = !box.classList.contains('on');
+  box.classList.toggle('on', on);
+  label.classList.toggle('on', on);
+  updateProgress();
+}
+
+function updateProgress() {
+  const n = document.querySelectorAll('.cb-box.on').length;
+  document.getElementById('prog-label').textContent = n + ' / ' + TOTAL + ' รายการ';
+  document.getElementById('prog-fill').style.width = Math.round(n / TOTAL * 100) + '%';
+}
+
+function resetCb() {
+  document.querySelectorAll('.cb-box').forEach(b => b.classList.remove('on'));
+  document.querySelectorAll('.cb-label').forEach(l => l.classList.remove('on'));
+  updateProgress();
+}
+
+function clearAll() {
+  if (!confirm('ต้องการล้างข้อมูลทั้งหมดในแบบฟอร์มหรือไม่?')) return;
+  document.querySelectorAll('input[type="text"],input[type="number"],input[type="date"],textarea').forEach(el => el.value = '');
+  document.querySelectorAll('select').forEach(el => el.selectedIndex = 0);
+  document.getElementById('items-body').innerHTML = '';
+  rowCount = 0;
+  document.getElementById('grand-total').textContent = '0.00 บาท';
+  document.getElementById('po-badge').textContent = 'PO-2024-XXXX';
+  resetCb();
+  addRow(); addRow();
+}
+
+function printDoc() {
+  window.print();
+}
+
+// Init
+document.getElementById('req-date').value = new Date().toISOString().split('T')[0];
+addRow();
+addRow();
+</script>
+</body>
+</html>
